@@ -14,7 +14,9 @@ An end-to-end **n8n** workflow that captures consultation enquiries from a publi
 ## Files Included
 
 - [`Client Lead Intake & Instant Alert.json`](Client%20Lead%20Intake%20%26%20Instant%20Alert.json) — Exported n8n workflow blueprint (ready to import into n8n Cloud or self-hosted n8n).
-- [`Client Leads Tracker.png`](<img src="./Client%20Leads%20Tracker.png" alt="n8n Client Lead Intake Workflow" width="100%" />) — Verified 4-node execution screenshot.
+- [`Client Leads Tracker.png`]
+(<img src="./Client%20Leads%20Tracker.png" alt="n8n Client Lead Intake Workflow" width="100%" />
+— Verified 4-node execution screenshot.
 
 ## Tech Stack
 
