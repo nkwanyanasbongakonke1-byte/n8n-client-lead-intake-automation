@@ -2,7 +2,7 @@
 
 An end-to-end **n8n** workflow that captures consultation enquiries from a public intake form, cleans and standardizes every field, logs each lead into a **Google Sheets** CRM tracker, and sends an instant **Gmail** alert so teams can respond within minutes.
 
-[Client%20Leads%20Tracker.png]
+<img src="./Client%20Leads%20Tracker.png" alt="n8n Client Lead Intake Workflow" width="100%" />
 
 ## How It Works
 
@@ -14,7 +14,7 @@ An end-to-end **n8n** workflow that captures consultation enquiries from a publi
 ## Files Included
 
 - [`Client Lead Intake & Instant Alert.json`](Client%20Lead%20Intake%20%26%20Instant%20Alert.json) — Exported n8n workflow blueprint (ready to import into n8n Cloud or self-hosted n8n).
-- [`Client Leads Tracker.png`](Client%20Leads%20Tracker.png) — Verified 4-node execution screenshot.
+- [`Client Leads Tracker.png`](<img src="./Client%20Leads%20Tracker.png" alt="n8n Client Lead Intake Workflow" width="100%" />) — Verified 4-node execution screenshot.
 
 ## Tech Stack
 
