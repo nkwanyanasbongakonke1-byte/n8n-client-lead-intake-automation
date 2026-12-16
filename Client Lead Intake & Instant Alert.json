@@ -1,0 +1,287 @@
+{
+  "name": "Client Lead Intake & Instant Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Book a Consultation",
+        "formDescription": "Leave your details below and our team will get back to you shortly",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name:"
+            },
+            {
+              "fieldLabel": "Email:",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Phone:"
+            },
+            {
+              "fieldLabel": "Service Needed:",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Data Dashboard"
+                  },
+                  {
+                    "option": "Workflow Automation"
+                  },
+                  {
+                    "option": "General Enquiry"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -704,
+        -160
+      ],
+      "id": "b8970e3c-d2b9-4499-8def-91782a7d11dc",
+      "name": "On form submission",
+      "webhookId": "eb60cd3f-a640-4378-a114-419928f181cd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f14dee0-b953-462b-b14f-fcf72b953dd4",
+              "name": "Full Name:",
+              "value": "={{ $json['Full Name:'].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "fbfab91f-9d5f-4031-9468-faa00c21b791",
+              "name": "Email:",
+              "value": "={{ $json['Email:'].trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "7fff8f35-e2c0-4128-ac44-8ae310ac2216",
+              "name": "Service Needed:",
+              "value": "={{ $json['Service Needed:'].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "d9854a15-ff43-466f-98bc-aa6a531b7021",
+              "name": "Phone:",
+              "value": "={{ $json['Phone:'].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "beaf0ce1-7ded-47da-9e46-d02340a3bd5a",
+              "name": "submittedAt",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "bd7dda1b-0dfa-4781-81d2-1e8927169c17",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -480,
+        -160
+      ],
+      "id": "6e321278-6c0e-4bdc-ae90-d755d71467d8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc",
+          "mode": "list",
+          "cachedResultName": "Client Leads Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "full_name": "={{ $json['Full Name:'] }}",
+            "email": "={{ $json['Email:'] }}",
+            "phone": "={{ $json['Phone:'] }}",
+            "service_needed": "={{ $json['Service Needed:'] }}",
+            "status": "={{ $json.status }}",
+            "submitted_at": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service_needed",
+              "displayName": "service_needed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -256,
+        -160
+      ],
+      "id": "f4459f28-b954-47e6-9eef-ef64e8c4afac",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sZZW3H8TiuXlNk5l",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "nkwanyanasbongakonke1@gmail.com",
+        "subject": "=New Lead: {{ $json.full_name }} — {{ $json.service_needed }}\n",
+        "emailType": "text",
+        "message": "=New consultation enquiry received:\n\nName: {{ $json.full_name }}\nEmail: {{ $json.email }}\nPhone: {{ $json.phone }}\nService: {{ $json.service_needed }}\nSubmitted: {{ $json.submitted_at }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -32,
+        -160
+      ],
+      "id": "a15d6097-2a27-44d7-a924-bbda47057b40",
+      "name": "Send a message",
+      "webhookId": "342d5e67-13d6-4b43-aea9-79266cf2c91e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hwGPFeXl0wwjXJj1",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "614e4b25-8c3c-4095-820a-83ed66807493",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c352c51f6290696f6965835acbcd223d5a4b7c7ee13eee9c77be163590a3c172"
+  },
+  "nodeGroups": [],
+  "id": "GEa1HU6weNf13Rc7",
+  "tags": []
+}
