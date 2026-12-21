@@ -1,0 +1,479 @@
+{
+  "name": "Client Lead Intake & Instant Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Book a Consultation",
+        "formDescription": "Leave your details below and our team will get back to you shortly",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name:"
+            },
+            {
+              "fieldLabel": "Email:",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Phone:"
+            },
+            {
+              "fieldLabel": "Service Needed:",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Data Dashboard"
+                  },
+                  {
+                    "option": "Workflow Automation"
+                  },
+                  {
+                    "option": "General Enquiry"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Project Details:",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -2672,
+        -816
+      ],
+      "id": "b8970e3c-d2b9-4499-8def-91782a7d11dc",
+      "name": "On form submission",
+      "webhookId": "eb60cd3f-a640-4378-a114-419928f181cd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f14dee0-b953-462b-b14f-fcf72b953dd4",
+              "name": "Full Name:",
+              "value": "={{ $json['Full Name:'].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "fbfab91f-9d5f-4031-9468-faa00c21b791",
+              "name": "Email:",
+              "value": "={{ $json['Email:'].trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "7fff8f35-e2c0-4128-ac44-8ae310ac2216",
+              "name": "Service Needed:",
+              "value": "={{ $json['Service Needed:'].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "d9854a15-ff43-466f-98bc-aa6a531b7021",
+              "name": "Phone:",
+              "value": "={{ $json['Phone:'].trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "beaf0ce1-7ded-47da-9e46-d02340a3bd5a",
+              "name": "submittedAt",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "bd7dda1b-0dfa-4781-81d2-1e8927169c17",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -2448,
+        -816
+      ],
+      "id": "6e321278-6c0e-4bdc-ae90-d755d71467d8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc",
+          "mode": "list",
+          "cachedResultName": "Client Leads Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gbhvDXd2po9g9pOPJOHlYkCz3d9nYZVdGZ9qP2aT0zc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "full_name": "={{ $('Edit Fields').item.json['Full Name:'] }}",
+            "email": "= {{ $('Edit Fields').item.json['Email:'] }}",
+            "phone": "= {{ $('Edit Fields').item.json['Phone:'] }}",
+            "status": "={{ $('Edit Fields').item.json['status']}}",
+            "submitted_at": "={{ $('Edit Fields').item.json['submittedAt'] }}",
+            "service_needed": "= {{ $('Edit Fields').item.json['Service Needed:'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service_needed",
+              "displayName": "service_needed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submitted_at",
+              "displayName": "submitted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1648,
+        -816
+      ],
+      "id": "f4459f28-b954-47e6-9eef-ef64e8c4afac",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sZZW3H8TiuXlNk5l",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "nkwanyanasbongakonke1@gmail.com",
+        "subject": "=[URGENT HOT LEAD] {{ $('Code in JavaScript').item.json.full_name }} - {{ $('Code in JavaScript').item.json.service_needed }}\n",
+        "emailType": "text",
+        "message": "=URGENT HOT LEAD RECEIVED\n\nName: {{ $('Code in JavaScript').item.json.full_name }}\nEmail: {{ $('Code in JavaScript').item.json.email }}\nPhone: {{ $('Code in JavaScript').item.json.phone }}\nService: {{ $('Code in JavaScript').item.json.service_needed }}\nSubmitted: {{ $('Code in JavaScript').item.json.submitted_at }}\nValid Email: {{ $('Code in JavaScript').item.json.is_valid_email }}\n\nAI Priority: {{ $('Code in JavaScript').item.json.priority }}\nWhy: {{ $('Code in JavaScript').item.json.reason }}\n\nSuggested Reply:\n{{ $('Code in JavaScript').item.json.draft_reply }}\n\nNext step: Open your Gmail Drafts folder to review and send (nothing was auto-sent).",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1184,
+        -1088
+      ],
+      "id": "a15d6097-2a27-44d7-a924-bbda47057b40",
+      "name": "Send a message",
+      "webhookId": "342d5e67-13d6-4b43-aea9-79266cf2c91e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hwGPFeXl0wwjXJj1",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a lead-triage assistant for a small business.\nScore the enquiry using these rules:\n- HOT: Urgent timeline (this week/ASAP), clear business need, or stated budget/ready to buy.\n- WARM: Specific service requested with valid contact details, but no urgency or budget mentioned.\n- LOW: Vague general enquiry, missing details, or spam/test message.\n\nReturn ONLY these 3 clean lines (no extra text, never invent prices or promises):\n\nPriority: [HOT, WARM, or LOW]\nReason: [1 short plain-English sentence explaining why]\nDraft Reply: [2 polite sentences ready for a human to review before sending — never send automatically]\n\nClient Name: {{ $json[\"Full Name:\"] }}\nService Needed: {{ $json[\"Service Needed:\"] }}\nEmail: {{ $json[\"Email:\"] }}\nPhone: {{ $json[\"Phone:\"] }}\nProject Details: {{ $('On form submission').item.json[\"Project Details:\"] || \"Not provided\" }}\n",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -2224,
+        -816
+      ],
+      "id": "4e0e29ce-24b3-4f5d-b92a-d0ff208b8bc7",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -2288,
+        -608
+      ],
+      "id": "6328a286-2af9-4658-a47b-cb631e618680",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  const raw = String(item.json.text || '').replace(/\\\\n/g, '\\n');\n\n  const priorityMatch = raw.match(/Priority:\\s*(HOT|WARM|LOW)/i);\n  const reasonMatch = raw.match(/Reason:\\s*(.+)/i);\n  const draftMatch = raw.match(/Draft Reply:\\s*([\\s\\S]+)/i);\n\n  const priority = priorityMatch ? priorityMatch[1].toUpperCase() : 'WARM';\n  const reason = reasonMatch ? reasonMatch[1].trim() : 'Needs manual review';\n  const draft_reply = draftMatch\n    ? draftMatch[1].trim()\n    : 'Thank you for reaching out. Could you share a few more details so we can assist you?';\n\n  const lead = $('Edit Fields').item.json;\n  const email = String(lead['Email:'] || '').trim();\n  const is_valid_email = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n\n  results.push({\n    json: {\n      full_name: lead['Full Name:'] || '',\n      email,\n      phone: lead['Phone:'] || '',\n      service_needed: lead['Service Needed:'] || '',\n      submitted_at: lead['submittedAt'] || '',\n      status: lead['status'] || 'new',\n      priority,\n      reason,\n      draft_reply,\n      is_valid_email,\n      needs_urgent_alert: priority === 'HOT',\n    },\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1872,
+        -816
+      ],
+      "id": "d4b2a8a9-9f7e-4033-b0aa-ee7d31c617b9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5e344f3c-7ebc-43ab-b27b-f47b5077c13f",
+              "leftValue": "={{ $('Code in JavaScript').item.json.priority }}",
+              "rightValue": "=HOT",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1424,
+        -816
+      ],
+      "id": "73a2fc5e-0a62-46e1-a315-5f472f6f325d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $('Code in JavaScript').item.json.service_needed }} enquiry",
+        "message": "=Hi {{ $('Code in JavaScript').item.json.full_name }},\n\n{{ $('Code in JavaScript').item.json.draft_reply }}\n\nBest regards,\nSbongakonke",
+        "options": {
+          "sendTo": "={{ $('Code in JavaScript').item.json.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -992,
+        -848
+      ],
+      "id": "a2a8e2b5-3958-45b2-93cf-cbc479fb01de",
+      "name": "Create a draft",
+      "webhookId": "90fbe907-a012-4af4-872e-de7c53adbca2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hwGPFeXl0wwjXJj1",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=nkwanyanasbongakonke1@gmail.com",
+        "subject": "=[{{ $('Code in JavaScript').item.json.priority }} Lead] {{ $('Code in JavaScript').item.json.full_name }} - {{ $('Code in JavaScript').item.json.service_needed }}",
+        "emailType": "text",
+        "message": "=New standard lead logged to Google Sheets:\n\nName: {{ $('Code in JavaScript').item.json.full_name }}\nEmail: {{ $('Code in JavaScript').item.json.email }}\nPhone: {{ $('Code in JavaScript').item.json.phone }}\nService: {{ $('Code in JavaScript').item.json.service_needed }}\nSubmitted: {{ $('Code in JavaScript').item.json.submitted_at }}\nValid Email: {{ $('Code in JavaScript').item.json.is_valid_email }}\n\nAI Priority: {{ $('Code in JavaScript').item.json.priority }}\nReason: {{ $('Code in JavaScript').item.json.reason }}\n\nSuggested Reply:\n{{ $('Code in JavaScript').item.json.draft_reply }}\n\nNo draft created (non-urgent lead). Review in Google Sheets when convenient.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1152,
+        -608
+      ],
+      "id": "d397ea2c-f11e-4781-a05b-e8b749bd367e",
+      "name": "Send a message1",
+      "webhookId": "afa7b7c5-b885-4d44-82f0-a8c5472aca73",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hwGPFeXl0wwjXJj1",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "00dcd771-2731-4f22-a88f-70dc404546fb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c352c51f6290696f6965835acbcd223d5a4b7c7ee13eee9c77be163590a3c172"
+  },
+  "nodeGroups": [],
+  "id": "GEa1HU6weNf13Rc7",
+  "tags": []
+}
