@@ -1,22 +1,30 @@
-# Client Lead Intake & Instant Alert (n8n)
+# Client Lead Intake & AI Triage Automation (n8n v3)
 
-An end-to-end **n8n** workflow that captures consultation enquiries from a public intake form, cleans and standardizes every field, logs each lead into a **Google Sheets** CRM tracker, and sends an instant **Gmail** alert so teams can respond within minutes.
+An automated lead-intake and qualification system built with **n8n**, **Google Gemini**, **Google Sheets**, and **Gmail**. Every website enquiry is logged, scored for urgency, routed by priority, and prepared with a human-reviewed reply draft — so business owners respond to hot buyers first without risking unreviewed auto-replies.
 
-<img src="./Client%20Leads%20Tracker.png" alt="n8n Client Lead Intake Workflow" width="100%" />
+[Workflow%20Example.png]
 
-## How It Works
+## What It Does
 
-1. **n8n Form Trigger (`On form submission`)** — Collects `Full Name`, `Email`, `Phone`, and `Service Needed` (`Data Dashboard`, `Workflow Automation`, `General Enquiry`).
-2. **Data Normalization (`Edit Fields`)** — Trims whitespace, lowercases email/service values, stamps `status = new`, and preserves `submittedAt`.
-3. **CRM Logging (`Google Sheets`)** — Appends each cleaned lead as a new row in `Client Leads Tracker`.
-4. **Instant Notification (`Gmail`)** — Sends a formatted lead summary email immediately upon submission.
+1. **Captures Enquiries (`On form submission`):** Collects Full Name, Email, Phone, Service Needed, and an optional **Project Details** box so leads can share urgency, scope, and budget.
+2. **Normalizes Data (`Edit Fields`):** Standardizes fields and stamps each submission with `submittedAt` and `status: new`.
+3. **Scores Lead Intent (`Basic LLM Chain` + Google Gemini):** Evaluates each enquiry using clear business rules:
+   - **`HOT`:** Urgent timeline (this week/ASAP), clear project scope, or stated budget.
+   - **`WARM`:** Specific service requested with valid contact details, but no urgency or budget mentioned.
+   - **`LOW`:** Vague general enquiry, missing details, or test/spam message.
+4. **Parses & Validates (`Code in JavaScript`):** Converts the AI output into clean structured fields (`priority`, `reason`, `draft_reply`, `is_valid_email`, `needs_urgent_alert`).
+5. **Logs to CRM (`Append row in sheet`):** Appends every lead cleanly to Google Sheets for tracking and reporting.
+6. **Routes by Priority (`If` — `priority == HOT`):**
+   - **`HOT` (`true` branch):** Sends an **`[URGENT HOT LEAD]`** alert email (`Send a message`) and automatically creates a ready-to-review **Gmail Draft** (`Create a draft`) addressed to the lead — **never auto-sent**.
+   - **`WARM` / `LOW` (`false` branch):** Sends a standard non-urgent summary email (`Send a message1`) so the inbox stays focused on high-intent buyers.
 
-## Files Included
+## Sample Urgent Lead Alert
 
-- [`Client Lead Intake & Instant Alert.json`](Client%20Lead%20Intake%20%26%20Instant%20Alert.json) — Exported n8n workflow blueprint (ready to import into n8n Cloud or self-hosted n8n).
-- [`Client Leads Tracker.png`](Client%20Leads%20Tracker.png) — Verified 4-node execution screenshot.
+```text
+Subject: [URGENT HOT LEAD] Thabo Dlamini - workflow automation
 
-## Tech Stack
+AI Priority: HOT
+Why: The lead has an urgent timeline for this week, a specific project scope, and a stated budget.
 
-- **n8n** (Form Trigger, Set/Edit Fields, Google Sheets, Gmail)
-- **Google Workspace** (Google Sheets, Gmail OAuth2)
+Suggested Reply:
+Thank you for reaching out regarding your urgent WhatsApp and invoice automation project. A member of our team will contact you shortly to discuss your requirements and project timeline.
