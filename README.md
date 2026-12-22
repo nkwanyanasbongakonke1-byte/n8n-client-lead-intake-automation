@@ -2,7 +2,7 @@
 
 An automated lead-intake and qualification system built with **n8n**, **Google Gemini**, **Google Sheets**, and **Gmail**. Every website enquiry is logged, scored for urgency, routed by priority, and prepared with a human-reviewed reply draft — so business owners respond to hot buyers first without risking unreviewed auto-replies.
 
-[Workflow%20Example.png]
+<img src="Workflow%20Example.png" alt="n8n v3 Workflow" width="100%">
 
 ## What It Does
 
@@ -28,3 +28,24 @@ Why: The lead has an urgent timeline for this week, a specific project scope, an
 
 Suggested Reply:
 Thank you for reaching out regarding your urgent WhatsApp and invoice automation project. A member of our team will contact you shortly to discuss your requirements and project timeline.
+```
+
+## Tech Stack
+
+- **Automation:** n8n Cloud
+- **AI Triage:** Google Gemini (`Basic LLM Chain` + custom JavaScript parser)
+- **CRM Logging:** Google Sheets
+- **Alerts & Drafts:** Gmail API
+
+## Files in This Repository
+
+- `Client Lead Intake & Instant Alert.json` — Exported n8n v3 workflow (import directly into n8n and reconnect your Google Sheets & Gmail credentials)
+- `Workflow Example.png` — Full n8n v3 canvas screenshot
+- `Client Leads Tracker.png` — Google Sheets CRM tracker view
+
+## How to Import
+
+1. Download `Client Lead Intake & Instant Alert.json`.
+2. In n8n, open a new workflow → click **`...`** → **Import from File**.
+3. Reconnect your **Google Sheets**, **Gmail**, and **Google Gemini** credentials, then update the alert recipient email.
+4. Submit a test enquiry to verify both the `HOT` and `WARM`/`LOW` branches.
